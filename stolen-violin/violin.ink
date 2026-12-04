@@ -34,6 +34,7 @@ He walks out. You hear his heavy footsteps go down the hall.
 # note: The concert season opens in four days.
 - (choose)
 * [Make a coffee]
+    # image: office
     You wait until the footsteps are gone. Then you make yourself a strong black coffee and carry it to the window.
     Below you, Neuheim is waking up. The trams ring their bells as they swing around the corners. Waiters roll up the striped awnings of the cafés and set out little round tables. The morning sun catches the copper domes, the green roofs and the golden towers of the old city, and far away, over the harbour, a silver airship drifts slowly towards the sea.
     -> choose
@@ -75,12 +76,15 @@ What do you do next?
 You walk into the great hall at the front of the opera house. Red carpets run up a wide marble staircase that splits in two, left and right. Above you hangs a giant glass chandelier shaped like an upside-down wedding cake. The walls are painted with gold leaves and flowers, and tall mirrors make the hall look twice as big.
 - (opts)
 * [Look around]
+    # image: opera_foyer
     Even in the morning, the hall is busy. Ushers in red jackets are polishing the brass rails. Waiters are setting up the café with silver coffee pots and towers of little cakes. At the ticket windows, a line of people is already waiting for tickets to the first night.
     On a show night, there are hundreds of people here in their best clothes, plus guards, ushers and waiters everywhere you look. Nobody could carry a violin through this hall without being seen.
+    # image: interview_guard
     An old guard with white gloves tells you: "And when there's no show, we keep this hall dark and locked. We walk through it all night with our lamps. If we hear anyone in here, we know they shouldn't be here."
     # note: Front hall: always full of people, or dark and locked with guards walking through it. Nobody could take the violin out this way.
     -> opts
 * [Talk to the director]
+    # image: interview_fassbinder
     Frau Helena Fassbinder, the director of the opera, meets you at the top of the stairs. She is a tall woman in a green dress, and she looks like she hasn't slept.
     "Yesterday was a normal rehearsal day," she says. "The usual fans were there. They come almost every day to listen to the orchestra practise. And the men from Funke Electrical were in and out all day, fixing the stage lights before the new season."
     "Did you know all the electricians?" you ask.
@@ -97,15 +101,18 @@ You walk into the theatre. Hundreds of red velvet seats rise up in curves toward
 On the stage, the orchestra is rehearsing.
 - (opts)
 * [Watch the rehearsal]
+    # image: opera_stage
     You sit down in the back row and listen. The music fills the whole theatre, soft at first and then huge, like a storm coming in from the sea.
     At the front of the orchestra, Elias Richter plays a borrowed violin. He plays well. But after every few bars he frowns and looks down at the violin, as if it had said something rude. It doesn't sound quite like his own.
     -> opts
 * [Talk to Elias Richter]
+    # image: interview_richter
     In the break, Richter walks down from the stage to talk to you. He is younger than you expected, with wild dark hair and ink stains on his fingers from writing music.
     "Yesterday at eleven o'clock, I put my violin on its stand in the tuning room," he says. "Then I went to get a coffee. When I came back at twenty past eleven, it was gone. The case was still there. Only the violin was missing."
     "Do you have any enemies in the orchestra?" you ask.
     "Enemies?" Richter laughs and shakes his head. "No. We are like a family here."
     "What about the second violinist?"
+    # image: interview_voss
     A young man with round glasses has been listening from the stage. He climbs down and holds out his hand. "Theodor Voss. Second violin. And you can stop looking at me like that, detective."
     "Why would I stop?"
     "Because I don't need Elias's violin. Everybody knows I'm going up. In a year or two, another city will ask me to be their first violin. And one day, when Elias retires, I'll come back and take his chair. Fairly. Why would I throw all that away for one violin?"
@@ -120,12 +127,14 @@ On the stage, the orchestra is rehearsing.
 Behind the stage is another world. Narrow corridors twist left and right. Iron stairs go up into the dark, where ropes and painted backdrops hang from the ceiling. Every few steps there is another door.
 - (opts)
 * [Walk through the corridors]
+    # image: backstage_corridors
     You try to find your way. Every second door is locked. You go up one staircase and come down another, and after ten minutes you are standing in front of the same fire bucket you passed at the start.
     A young stagehand with sawdust in his hair finds you. "Everybody gets lost here the first time, sir. Only the musicians and the crew know the way."
     He walks you back. On the way, he tells you that the musicians always carry their instruments onto the stage themselves, and carry them off again when they finish. "Nobody leaves an instrument back here. It's too easy to knock over in the dark."
     # note: Backstage: a maze of locked doors. Only musicians and crew know the way. Instruments are never left here.
     -> opts
 * [Talk to the head of security]
+    # image: interview_wendt
     Herr Karl Wendt is the head of security. He is a broad man with a grey moustache, and he keeps a small book of names in his top pocket.
     "Nobody gets back here who shouldn't be here," he says. "We know the fans. It's the same faces every day. They sit in the theatre and listen to the musicians warm up and practise. Sometimes they talk about music with them in the café, and once or twice they've even played together. It's very friendly. Music teachers from all over Neuheim bring their students to watch. But if any of them walk through a backstage door, we stop them and send them back to their seats."
     "And the electricians?"
@@ -141,11 +150,13 @@ Behind the stage is another world. Narrow corridors twist left and right. Iron s
 The dressing rooms and the tuning room are at the back of the opera house, down a long corridor with a worn green carpet. Each door has a little brass sign with a name on it.
 - (opts)
 * [Look around]
+    # image: dressing_rooms
     Most of the doors are open. Inside, violins, cellos and flutes lie everywhere: on chairs, on tables, on music stands, on top of coats. Most of them are out of their cases. Nobody seems to worry about it. None of the doors have locks.
     At the end of the corridor, only a few steps away, there is a small side door that leads outside. A warm breeze is coming in through it.
     # note: Dressing rooms: instruments are left out and the doors have no locks. They are a few steps from a side door.
     -> opts
 * [Look at the tuning room]
+    # image: dressing_rooms
     The tuning room is small, with a piano in the corner and a big window full of sunlight. In the middle stands Richter's violin stand, empty. His open violin case lies on a chair next to it, with its blue velvet lining and the shape of the violin pressed into it.
     On the floor next to the stand, you see a short piece of red electrical wire.
     "Odd," you think. The electricians were fixing the lights on the stage, not back here. You pick up the wire and slip it into your pocket.
@@ -159,6 +170,7 @@ The dressing rooms and the tuning room are at the back of the opera house, down 
 You go out through the front doors and walk around the opera house. Along the side of the building, there is a narrow lane with ivy on the walls and a row of dustbins.
 - (opts)
 * [Walk to the back of the building]
+    # image: side_door
     At the back, you find the small side door that leads to the dressing rooms. It is propped open with a wooden chair.
     Two musicians are sitting outside in the sun on upturned crates. One is smoking a fat cigar. The other is eating a croissant and getting crumbs all over her black skirt. Next to them is a little table with two coffee cups, an ashtray and a pack of cards. It looks like they have been coming here for years.
     "Is this door always open?" you ask.
@@ -166,6 +178,7 @@ You go out through the front doors and walk around the opera house. Along the si
     # note: Side door: it is open most of the day because the musicians take their breaks there.
     -> opts
 * [Talk to the musicians]
+    # image: side_door
     The musicians are Greta, who plays the cello, and Otto, who plays the horn.
     "The police think one of us took Elias's violin?" Greta shakes her head. "Everybody loves Elias. And any musician who steals from another musician is finished. No orchestra in the world would ever take them again."
     "And it wouldn't even work," says Otto. "Elias can play on any violin. Yes, his own is special. But he has four whole days. By opening night he'll be used to the new one, and only the critics will hear the difference."
@@ -275,10 +288,12 @@ The Imperial Conservatory of Music stands in the University District, at the top
 Professor Adalbert Sommer teaches violin here. He is a small, neat old man with a white beard and a bow tie. He taught Elias Richter when Richter was only fourteen.
 - (opts)
 * [Ask: Would a music shop buy the violin?]
+    # image: interview_sommer
     "Never," says the professor. "Every good shop and auction house in Neuheim knows Richter's violin. They would know it the second they saw it. If they bought it, the whole city would find out, and their business would be finished for ever."
     # note: Professor: a good shop or auction house would know the violin at once. Buying it would finish their business.
     -> opts
 * [Ask: Are you worried about the violin?]
+    # image: interview_sommer
     "Yes, very worried," says the professor. "Not only because it's stolen. I'm worried that the thief won't take care of it."
     "What do you mean?"
     "A violin is made of thin wood and glue. It hates damp air, and it hates salt even more. Here in Neuheim, the sea is right next to the city. If someone keeps that violin in a wet cellar or a boat, the wood will swell and crack, and two hundred years of music will be gone. Anyone who knows violins keeps them dry and sealed."

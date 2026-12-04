@@ -55,7 +55,7 @@
       <div id="inputerr"></div>
     </div>
     <div id="choices"></div>
-    <div class="footer"><button id="restart">Start the case again</button></div>
+    <div class="footer"><a href="images.html" style="color:var(--muted);font-size:15px;margin-right:16px">Picture checklist</a><button id="restart">Start the case again</button></div>
   </section>
   <section id="tab-notebook" class="panel">
     <div class="card"><h3>Your notebook</h3><ul class="notes" id="notes"></ul><p class="empty" id="nonotes">No notes yet.</p></div>
@@ -79,6 +79,7 @@
   const story = new inkjs.Story(storyContent);
   let notes = [];
   let pendingInput = null;
+  let currentImage = null;
 
   const $ = id => document.getElementById(id);
   const storyEl = $("story"), choicesEl = $("choices");
@@ -88,31 +89,37 @@
     return i < 0 ? { key: t.trim().toLowerCase(), val: "" } : { key: t.slice(0, i).trim().toLowerCase(), val: t.slice(i + 1).trim() };
   }
 
-  function addImage(name) {
-    const src = name.includes(".") ? name : "images/" + name + ".jpg";
+  function addImage(name, prepend = false) {
+    currentImage = name;
+    const src = name.includes(".") ? name : "images/" + name + ".png";
     const img = document.createElement("img");
-    img.className = "scene-img"; img.alt = ""; img.src = src;
+    img.className = "scene-img"; img.alt = window.IMAGE_INFO?.[name]?.short || ""; img.src = src;
     img.onerror = () => {
       const ph = document.createElement("div");
       ph.className = "img-missing";
       const info = (window.IMAGE_INFO || {})[name];
       ph.innerHTML = "<div><strong></strong><br><span></span></div>";
-      ph.querySelector("strong").textContent = "Picture: " + name + ".jpg";
+      ph.querySelector("strong").textContent = "Picture: " + name + ".png";
       ph.querySelector("span").textContent = info ? info.short : "";
       img.replaceWith(ph);
     };
-    storyEl.appendChild(img);
+    if (prepend) storyEl.prepend(img);
+    else storyEl.appendChild(img);
   }
 
   function continueStory(fromLoad) {
     if (!fromLoad) storyEl.innerHTML = "";
+    let hasPicture = false;
     pendingInput = null;
     while (story.canContinue) {
       const line = story.Continue();
       let isQuestion = false;
       for (const raw of story.currentTags) {
         const { key, val } = parseTag(raw);
-        if (key === "image") addImage(val);
+        if (key === "image") {
+          if (!hasPicture || val !== currentImage) addImage(val);
+          hasPicture = true;
+        }
         else if (key === "note") {
           if (!notes.includes(val)) {
             notes.push(val);
@@ -125,6 +132,10 @@
       }
       const text = line.trim();
       if (!text) continue;
+      if (!hasPicture && currentImage) {
+        addImage(currentImage, true);
+        hasPicture = true;
+      }
       const p = document.createElement("p");
       p.textContent = text;
       if (/^Locker \d+:|^[A-Z ]{12,}:/.test(text)) p.className = "ledger";
@@ -185,7 +196,7 @@
   }
 
   function save() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state: story.state.toJson(), notes, html: storyEl.innerHTML, pendingInput })); } catch (e) {}
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state: story.state.toJson(), notes, html: storyEl.innerHTML, pendingInput, currentImage })); } catch (e) {}
   }
   function load() {
     try {
@@ -193,6 +204,21 @@
       if (!raw) return false;
       const s = JSON.parse(raw);
       story.state.LoadJson(s.state); notes = s.notes || []; storyEl.innerHTML = s.html || ""; pendingInput = s.pendingInput || null;
+      const lastPicture = Array.from(storyEl.querySelectorAll(".scene-img")).pop();
+      const oldSrc = lastPicture?.getAttribute("src") || "";
+      currentImage = s.currentImage || oldSrc.match(/^images\/([\w-]+)\.png$/)?.[1] || null;
+      if (!currentImage) {
+        // Older saves can contain a text-only page. Its visible choices identify the scene.
+        const knot = story.currentChoices[0]?.sourcePath.split(".")[0];
+        const locations = {
+          start: "office", opera_hub: "opera_outside", front_of_house: "opera_foyer",
+          stage: "opera_stage", backstage: "backstage_corridors", dressing_rooms: "dressing_rooms",
+          side_door: "side_door", folso: "folso_station", conservatory: "conservatory",
+          q1: "office_evening", q2: "office_evening", q3: "office_evening", q4: "harbour_warehouses"
+        };
+        currentImage = locations[knot] || (window.IMAGE_INFO?.[knot] ? knot : "office");
+      }
+      if (!lastPicture) addImage(currentImage, true);
       return true;
     } catch (e) { return false; }
   }
@@ -207,7 +233,7 @@
   $("restart").onclick = () => {
     if (!confirmRestart) { confirmRestart = true; $("restart").textContent = "Click again to start over"; setTimeout(() => { confirmRestart = false; $("restart").textContent = "Start the case again"; }, 4000); return; }
     try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
-    story.ResetState(); notes = []; confirmRestart = false; $("restart").textContent = "Start the case again";
+    story.ResetState(); notes = []; currentImage = null; confirmRestart = false; $("restart").textContent = "Start the case again";
     continueStory();
   };
 

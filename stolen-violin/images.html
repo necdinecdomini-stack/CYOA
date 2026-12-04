@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S.I.D. Picture checklist</title>
+<style>
+  body { margin:0; background:#f6efe1; color:#2b2420; font-family:Georgia, serif; }
+  header { background:#1f4a3d; color:#f6efe1; padding:14px 20px; border-bottom:4px solid #b8892e; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:2px; font-weight:normal; }
+  header a { color:#f6efe1; }
+  main { max-width:960px; margin:0 auto; padding:20px; }
+  .style { background:#fffaf0; border:1px solid #ddd0b8; border-left:5px solid #b8892e; border-radius:6px; padding:16px 20px; margin-bottom:24px; }
+  .style h2, .card h2 { margin:0 0 6px; font-size:20px; color:#1f4a3d; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:18px; }
+  .card { background:#fffaf0; border:1px solid #ddd0b8; border-radius:6px; padding:14px 16px; }
+  .scene { color:#7a6d5e; font-size:15px; margin-bottom:8px; }
+  .slot { width:100%; aspect-ratio:16/9; border-radius:4px; overflow:hidden; margin-bottom:10px; background:#efe6d4; display:flex; align-items:center; justify-content:center; color:#7a6d5e; border:2px dashed #ddd0b8; }
+  .slot img { width:100%; height:100%; object-fit:cover; }
+  .slot.done { border:2px solid #1f4a3d; }
+  .tag { font-size:13px; padding:2px 8px; border-radius:10px; margin-left:6px; vertical-align:middle; }
+  .tag.todo { background:#f3e3c2; color:#7a5313; } .tag.ok { background:#d6e9df; color:#1f4a3d; }
+  p { font-size:16px; line-height:1.55; margin:6px 0; }
+  button { font:inherit; font-size:14px; background:#1f4a3d; color:#f6efe1; border:none; border-radius:4px; padding:6px 12px; cursor:pointer; }
+  code { font-size:14px; background:#efe6d4; padding:1px 5px; border-radius:3px; }
+  #count { font-size:16px; }
+</style>
+</head>
+<body>
+<header><h1>PICTURE CHECKLIST</h1><span id="count"></span><a href="index.html">Back to the case</a></header>
+<main>
+  <div class="style"><h2>Style (paste before every prompt)</h2><p id="style"></p><button data-copy="style">Copy style</button></div>
+  <div class="grid" id="grid"></div>
+</main>
+<script src="images.js"></script>
+<script>
+  const STYLE = window.IMAGE_STYLE || "", INFO = window.IMAGE_INFO || {};
+  document.getElementById("style").textContent = STYLE;
+  const grid = document.getElementById("grid");
+  let have = 0; const total = Object.keys(INFO).length;
+  const count = () => document.getElementById("count").textContent = have + " of " + total + " pictures done";
+  for (const [name, info] of Object.entries(INFO)) {
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = '<h2></h2><div class="scene"></div><div class="slot">No picture yet</div><p><strong>File:</strong> <code></code></p><p class="prompt"></p><button>Copy style + prompt</button>';
+    c.querySelector("h2").textContent = name;
+    const tag = document.createElement("span"); tag.className = "tag todo"; tag.textContent = "to do"; c.querySelector("h2").appendChild(tag);
+    c.querySelector(".scene").textContent = info.scene;
+    c.querySelector("code").textContent = "images/" + name + ".png";
+    c.querySelector(".prompt").textContent = info.prompt;
+    const img = new Image(); img.alt = name;
+    img.onload = () => { const s = c.querySelector(".slot"); s.textContent = ""; s.appendChild(img); s.classList.add("done"); tag.className = "tag ok"; tag.textContent = "done"; have++; count(); };
+    img.src = "images/" + name + ".png";
+    const btn = c.querySelector("button");
+    btn.onclick = () => copy(STYLE + "\n\n" + info.prompt, btn);
+    grid.appendChild(c);
+  }
+  count();
+  document.querySelector('[data-copy="style"]').onclick = e => copy(STYLE, e.target);
+  function copy(text, btn) {
+    const done = () => { const t = btn.textContent; btn.textContent = "Copied"; setTimeout(() => btn.textContent = t, 1500); };
+    try { navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); } catch (e) { fallback(text, done); }
+  }
+  function fallback(text, done) {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {} ta.remove();
+  }
+</script>
+</body>
+</html>

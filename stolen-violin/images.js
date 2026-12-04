@@ -1,4 +1,4 @@
-window.IMAGE_STYLE = "Painted illustration in the style of the earlier S.I.D. books: visible brushwork, a soft painterly texture, atmospheric cinematic lighting with warm lamplight and glossy reflections, rich colour. It has mood, but it's cosy, never bleak or grim. The setting is Neuheim, an imaginary Central European capital in an alternate 1950s where the war never happened: a prosperous, cheerful, colourful city mixing Art Nouveau curves, Art Deco geometry, neo-Gothic towers and a touch of early space-age optimism (chrome, airships, rounded trams). Suitable for a children's book. No readable text, letters, numbers or signs anywhere in the image.";
+window.IMAGE_STYLE = "Painted illustration in the style of the earlier S.I.D. books: visible brushwork, a soft painterly texture, atmospheric cinematic lighting with warm lamplight and glossy reflections, rich colour. It has mood, but it's cosy, never bleak or grim. The setting is Neuheim, an imaginary Central European capital in an alternate 1950s where the war never happened: a prosperous, cheerful, colourful city mixing Art Nouveau curves, Art Deco geometry, neo-Gothic towers and a touch of early space-age optimism (chrome, airships, rounded trams). Suitable for a children's book. Give each character a task, an eyeline and an expression appropriate to the moment. Vary posture, hand position, facial features, shadow and colour temperature across consecutive scenes. Reserve smiles for a reason in the story. Paint broad washes and selective brush texture. No readable text, letters, numbers or signs anywhere in the image.";
 window.IMAGE_INFO = {
  "chief_office": {
   "scene": "Opening: the Chief brings the case",
@@ -13,7 +13,7 @@ window.IMAGE_INFO = {
  "opera_outside": {
   "scene": "Opera house hub (shown each time you return)",
   "short": "A grand white-stone opera house at the end of a wide square with a fountain.",
-  "prompt": "A grand white-stone opera house at the end of a wide square with a fountain. Golden statues along the roof, a huge glass dome shining in the sun, two bronze women holding a giant clock over the doors. Busy morning: vans unloading costumes in long bags, workmen carrying painted scenery (a castle wall, a ship's mast)."
+  "prompt": "A grand white-stone opera house at the end of a wide square with a fountain. Golden statues along the roof, a huge glass dome shining in the sun, two bronze women holding a modest clock over the doors. Busy morning: vans unloading costumes in long bags, workmen carrying painted scenery (a castle wall, a ship's mast). Keep the clock proportionate to the entrance with two clearly visible hands. The caf\u00e9 patron attends to her drink with her hands at table height."
  },
  "opera_foyer": {
   "scene": "Opera: front hall and the director",
@@ -38,7 +38,7 @@ window.IMAGE_INFO = {
  "side_door": {
   "scene": "Opera: side door and the musicians on break",
   "short": "A narrow lane behind the opera house with ivy on the walls.",
-  "prompt": "A narrow lane behind the opera house with ivy on the walls. A small side door propped open with a wooden chair. Two musicians in black concert clothes sit on upturned crates in the sun: a man smoking a fat cigar and a woman eating a croissant. A little table with two coffee cups, an ashtray and a pack of cards."
+  "prompt": "A narrow lane behind the opera house with ivy on the walls. A small side door propped open with a wooden chair. Two musicians in black concert clothes sit on upturned crates in the sun: a man smoking a fat cigar and a woman eating a croissant. A little table with two coffee cups, an ashtray and a pack of cards. Greta brushes crumbs from her black skirt. Otto holds his cigar away from his face as he speaks. Cool shade contrasts with a sunlit passage."
  },
  "office_evening": {
   "scene": "Back at the office: case board questions",
@@ -53,7 +53,7 @@ window.IMAGE_INFO = {
  "folso_station": {
   "scene": "Folso's kingdom under the station",
   "short": "An abandoned underground railway platform turned into a hidden town.",
-  "prompt": "An abandoned underground railway platform turned into a hidden town: tents and small huts made of crates and curtains, strings of warm lamps along the tunnel, a big soup pot steaming, children playing with a rag ball, an old woman mending a coat. At the end of the platform, a big grey-bearded man sits on a throne made of old train seats. Cosy and full of life, not grim."
+  "prompt": "Deep underground, a disused, well-kept tiled platform with a clean enclosed vault. The straight carriage, rails and platform edge recede together. At the back wall Folso sits on railway seats, studying Bones. Two children play on the platform beside the settlement in the electric lamplight."
  },
  "conservatory": {
   "scene": "Professor Sommer at the conservatory",
@@ -78,17 +78,17 @@ window.IMAGE_INFO = {
  "kranz": {
   "scene": "Shop: Kranz Antiques",
   "short": "A tiny, crowded antique shop on a crooked street.",
-  "prompt": "A tiny, crowded antique shop on a crooked street: old clocks covering every wall, lamps, teacups, stuffed birds, dust floating in a beam of sunlight. A little old woman stands next to an open money box."
+  "prompt": "A tiny, crowded antique shop on a crooked street: old clocks covering every wall, lamps, teacups, stuffed birds, dust floating in a beam of sunlight. A little old woman stands next to an open money box. Frau Kranz peers down at her small cash box, showing its contents with both hands. Dusty shade frames a little sunlight on the coins."
  },
  "gruber": {
   "scene": "Shop: Gruber Pawn and Loan",
   "short": "A big pawn shop in an industrial street with iron bars on the windows.",
-  "prompt": "A big pawn shop in an industrial street with iron bars on the windows. Shelves up to the ceiling full of watches, radios, typewriters, tools and guitars with small paper tickets. A heavy man with an unlit cigar behind the counter, a big iron safe and a back-room door behind him."
+  "prompt": "A big pawn shop in an industrial street with iron bars on the windows. Shelves up to the ceiling full of watches, radios, typewriters, tools and guitars with small paper tickets. A heavy man with an unlit cigar behind the counter, a big iron safe and a back-room door behind him. Gruber stands squarely with folded arms in slanting industrial light. He sizes up his customer around an unlit cigar."
  },
  "golden_anchor": {
   "scene": "Shop: the Golden Anchor",
   "short": "A pawn shop next to the harbour, full of things from all over the world.",
-  "prompt": "A pawn shop next to the harbour, full of things from all over the world: drums, clocks, old sea maps, three accordions and a stuffed crocodile. The owner wears a smart grey suit and a gold ring with a blue stone. A back door is open onto the harbour, with ship masts outside."
+  "prompt": "A pawn shop next to the harbour, full of things from all over the world: drums, clocks, old sea maps, three accordions and a stuffed crocodile. The owner wears a smart grey suit and a gold ring with a blue stone. A back door is open onto the harbour, with ship masts outside. Petrovic looks at Bones across the counter while polishing a brass telescope. His blue-stone ring catches the lamplight."
  },
  "harbour_warehouses": {
   "scene": "Commercial Harbour warehouses",
@@ -99,5 +99,35 @@ window.IMAGE_INFO = {
   "scene": "The ending: locker 27",
   "short": "Inside a storage locker with a heavy door and a thick rubber seal.",
   "prompt": "Inside a storage locker with a heavy door and a thick rubber seal. Dry and clean, small cloth bags on the shelves. On the middle shelf, a plain black violin case lies open on a soft wool blanket, showing a beautiful golden-brown violin. Soft light falls on it. A moment of discovery."
+ },
+ "interview_wendt": {
+  "scene": "Head of security",
+  "short": "Karl Wendt gestures toward the restricted backstage corridor.",
+  "prompt": "Karl Wendt gestures toward the restricted backstage corridor. Grey moustache, small names book in tunic pocket, a cool dark passage and a warm service lamp."
+ },
+ "interview_richter": {
+  "scene": "Elias Richter",
+  "short": "Richter comes to the edge of the stage holding the borrowed violin.",
+  "prompt": "Richter comes to the edge of the stage holding the borrowed violin. His unruly dark hair, ink-stained fingers and tired concentration distinguish him."
+ },
+ "interview_voss": {
+  "scene": "Theodor Voss",
+  "short": "The young second violinist steps down to introduce himself to Bones.",
+  "prompt": "The young second violinist steps down to introduce himself to Bones. Round spectacles, tidy hair and a firm outstretched hand convey his self-confidence."
+ },
+ "interview_guard": {
+  "scene": "Opera night guard",
+  "short": "An older guard with white gloves holds his inspection lamp and explains the night rounds in a shadowed side entrance.",
+  "prompt": "An older guard with white gloves holds his inspection lamp and explains the night rounds in a shadowed side entrance."
+ },
+ "interview_fassbinder": {
+  "scene": "Opera director",
+  "short": "Helena Fassbinder in a green dress on the upper landing, visibly tired, gathering her thoughts as she speaks with Bones.",
+  "prompt": "Helena Fassbinder in a green dress on the upper landing, visibly tired, gathering her thoughts as she speaks with Bones."
+ },
+ "interview_sommer": {
+  "scene": "Conservatory interview",
+  "short": "Professor Sommer, white beard and bow tie, pauses with hands behind his back to speak to Bones about the missing violin.",
+  "prompt": "Professor Sommer, white beard and bow tie, pauses with hands behind his back to speak to Bones about the missing violin. Bones wears his hat and dark coat and carries no instrument."
  }
 };
